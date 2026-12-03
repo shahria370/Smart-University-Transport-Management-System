@@ -1,26 +1,28 @@
 {
-  "name": "sutms-frontend",
-  "private": true,
+  "name": "sutms-backend",
   "version": "1.0.0",
+  "description": "Smart University Transport Management System - REST API (Node.js, Express, MySQL)",
   "type": "module",
+  "main": "server.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview --host"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:setup": "node scripts/setup.js",
+    "check": "node --check server.js",
+    "smoke": "node scripts/smokeTest.js"
   },
   "dependencies": {
-    "axios": "^1.7.7",
-    "framer-motion": "^11.11.1",
-    "leaflet": "^1.9.4",
-    "lucide-react": "^0.446.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-hot-toast": "^2.4.1",
-    "react-leaflet": "^4.2.1",
-    "react-router-dom": "^6.26.2"
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.11.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.2",
-    "vite": "^5.4.8"
+    "nodemon": "^3.1.4"
   }
 }
