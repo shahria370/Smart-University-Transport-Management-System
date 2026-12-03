@@ -1,13 +1,53 @@
-## Smart University Transport Management System
+# Smart University Transport Management System
 
-A **Smart University Transport Management System** is a digital platform designed to make university transportation easier, safer, and more organized. In many universities, students and teachers depend on buses to travel between their homes, hostels, and the university campus. Managing a large number of buses, routes, drivers, and passengers manually can be difficult and time-consuming. A smart transport management system can solve these problems by using modern technology.
+Standalone React + Node.js/Express + MySQL REST application for university transport.
 
-The system allows students and staff to **view bus routes, schedules, pickup points, and available transportation services** through a website or mobile application. Students can check the expected bus arrival time and select a suitable route. With GPS technology, the system can provide **real-time bus tracking**, allowing users to know the current location of a bus and estimated arrival time.
+## Roles
+Student, Teacher, Driver, Transport Admin, University Authority.
 
-For university authorities, the system provides tools to **manage buses, drivers, routes, schedules, and passengers** from a centralized platform. Administrators can add or update bus information, assign drivers, create routes, and monitor transportation activities. The system can also maintain records of passengers and transport registrations, reducing paperwork and manual errors.
+## Demo accounts
+Password for all demo accounts: `Password@123`
 
-Safety is another important feature of the system. The university can monitor buses and drivers, while students can receive important notifications about delays, route changes, emergencies, or cancellations. The system may also include driver information and emergency contact options to improve passenger safety.
+- student@diu.edu.bd
+- teacher@diu.edu.bd
+- driver1@diu.edu.bd
+- admin@diu.edu.bd
+- authority@diu.edu.bd
 
-The Smart University Transport Management System can reduce waiting time, improve communication, and make better use of university transportation resources. It can also help administrators analyze transport data and identify frequently used routes or transportation problems.
+## Windows / XAMPP
+1. Start MySQL in XAMPP.
+2. Open PowerShell in `backend`.
+3. Run `npm install` (only needed if node_modules is absent).
+4. Open `backend/.env` and set `DB_PASSWORD` to your MySQL/XAMPP root password. Keep `DB_NAME=smart_university_transport` unchanged.
+5. Run `npm run db:setup` for the initial database seed. This recreates the `smart_university_transport` database. Do this only when you intentionally want to reset the demo database.
+6. Run `npm start`.
+7. Open another terminal in `frontend` and run `npm install` if needed, then `npm run dev`.
+8. Open `http://localhost:5173`.
+9. With the backend running, `cd backend` and run `npm run smoke` to verify health, demo logins and dashboard APIs.
 
-Overall, the Smart University Transport Management System provides a **convenient, reliable, and technology-based solution** for managing university transportation. By connecting students, drivers, and administrators through one system, it can improve the overall transportation experience and contribute to a more efficient and safer university environment.
+### Easiest Windows setup
+- First time only: double-click `FIRST-TIME-SETUP.bat` after starting MySQL in XAMPP.
+- After setup: double-click `START-ALL.bat` to open backend and frontend automatically.
+- If you prefer PowerShell, use the commands above exactly inside the correct folders. Do not type JavaScript `import ...` lines directly into PowerShell.
+
+### Login / logout
+- All demo accounts use `Password@123`.
+- The login page includes **Use** and **Login** buttons for every demo role.
+- Logout clears the local authentication token and returns the protected app to the login screen.
+- If an expired/invalid token is detected, the app automatically clears it and sends the user back to `/login`.
+
+If `mysql` is not in PATH, use XAMPP Shell or `C:\xampp\mysql\bin\mysql.exe`.
+
+## Live map testing
+- Log in as `driver1@diu.edu.bd`.
+- Open **My trip** and start a scheduled trip.
+- Click **Demo drive along the route**. The backend receives simulated coordinates and the Live map polls every 5 seconds.
+- On a phone, use **Share my GPS** to send browser GPS coordinates instead.
+- Students/teachers/admin/authority can open **Live map** and click a bus to center the map.
+- Open **Routes** and click a route or stop to focus the interactive Bangladesh map. Stop popups include an external map-location action.
+
+## Features
+Bus 1-10, multi-bus driver assignments, seat booking, routes/stops, schedules, live bus status, GPS/demo tracking, admin controls, teacher requests, authority oversight, search/filter, notifications, responsive dashboards, Leaflet/OpenStreetMap maps, role-based permissions and REST APIs.
+
+## Important
+The project is completely standalone and contains only university transport functionality.
