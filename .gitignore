@@ -1,8 +1,12 @@
 node_modules/
 .env
+<<<<<<< HEAD
 .env.*
 !.env.example
 dist/
 .DS_Store
 *.log
 coverage/
+=======
+*.log
+>>>>>>> 277c80347ec26da745c8da991d1c74e2348ecb10
